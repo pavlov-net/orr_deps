@@ -1,0 +1,35 @@
+[package]
+name = "vulkan-memory-allocator-sys"
+version = "0.2.1+3.5.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "Raw Rust bindings to AMD's Vulkan Memory Allocator 3.5.0, built from source with no Vulkan SDK needed."
+license = "MIT"
+repository.workspace = true
+readme = "README.md"
+keywords = ["vulkan", "vma", "gpu", "allocator", "ffi"]
+categories = ["external-ffi-bindings", "graphics", "memory-management"]
+links = "vulkan_memory_allocator"
+include = [
+    "/build.rs",
+    "/src/",
+    # The submodules' files that the build and the bindings use, and their licenses.
+    "/vendor/VulkanMemoryAllocator/include/vk_mem_alloc.h",
+    "/vendor/VulkanMemoryAllocator/LICENSE.txt",
+    "/vendor/Vulkan-Headers/include/vk_video/*.h",
+    "/vendor/Vulkan-Headers/include/vulkan/vk_platform.h",
+    "/vendor/Vulkan-Headers/include/vulkan/vulkan.h",
+    "/vendor/Vulkan-Headers/include/vulkan/vulkan_core.h",
+    "/vendor/Vulkan-Headers/LICENSE.md",
+    "/vendor/Vulkan-Headers/LICENSES/Apache-2.0.txt",
+    "/vendor/Vulkan-Headers/LICENSES/MIT.txt",
+    "/LICENSE-MIT",
+    "/README.md",
+    "/THIRD_PARTY_LICENSES.md",
+]
+
+[dependencies]
+log.workspace = true
+
+[build-dependencies]
+cc.workspace = true

@@ -1,0 +1,16 @@
+[submodule "libdeflate"]
+	path = crates/libdeflate-gdeflate-sys/vendor/libdeflate
+	url = https://github.com/NVIDIA/libdeflate
+	branch = gdeflate
+[submodule "openpbr-bsdf"]
+	path = crates/openpbr-bsdf-src/vendor/openpbr-bsdf
+	url = https://github.com/adobe/openpbr-bsdf
+	branch = main
+[submodule "VulkanMemoryAllocator"]
+	path = crates/vulkan-memory-allocator-sys/vendor/VulkanMemoryAllocator
+	url = https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator
+	branch = v3.5.0
+[submodule "Vulkan-Headers"]
+	path = crates/vulkan-memory-allocator-sys/vendor/Vulkan-Headers
+	url = https://github.com/KhronosGroup/Vulkan-Headers
+	branch = vulkan-sdk-1.4.363.0

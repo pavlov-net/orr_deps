@@ -1,4 +1,4 @@
-exclude = '^(vendor/|src/bindings\.rs$)'
+exclude = '^crates/[^/]+/(vendor/|src/bindings[^/]*\.rs$)'
 
 [[repos]]
 repo = "builtin"
@@ -33,6 +33,6 @@ types = ["rust"]
 id = "cargo-clippy"
 name = "cargo clippy"
 language = "system"
-entry = "cargo clippy --all-targets --locked -- -D warnings"
+entry = "cargo clippy --workspace --all-targets --all-features --locked -- -D warnings"
 pass_filenames = false
 types = ["rust"]

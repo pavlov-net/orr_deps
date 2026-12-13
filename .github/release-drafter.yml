@@ -1,5 +1,5 @@
-name-template: "v$RESOLVED_VERSION"
-tag-template: "v$RESOLVED_VERSION"
+# Shared by the per-crate configs in release-drafter/, which name each crate's releases and tags
+# and keep only the pull requests that change it.
 categories:
   - title: "Breaking Changes"
     when:
@@ -10,7 +10,7 @@ categories:
       label: "dependencies"
 
   # Dependency bumps are always patch, even if labeled `minor` or `major`.
-  # This crate is 0.x, so `breaking-change` bumps the minor version; use
+  # The crates are 0.x, so `breaking-change` bumps the minor version; use
   # `major` only for 1.0.
   - type: "version-resolver"
     semver-increment: "patch"
@@ -35,4 +35,4 @@ template: |
 
   $CHANGES
 
-  **Full Changelog**: https://github.com/$OWNER/$REPOSITORY/compare/$PREVIOUS_TAG...v$RESOLVED_VERSION
+  **Full Changelog**: https://github.com/$OWNER/$REPOSITORY/compare/$PREVIOUS_TAG...$RESOLVED_TAG

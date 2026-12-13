@@ -1,0 +1,12 @@
+_extends:
+  from: /.github/release-drafter.yml
+  strategy:
+    categories: prepend
+name-template: "openpbr-bsdf-src v$RESOLVED_VERSION"
+tag-template: "openpbr-bsdf-src-v$RESOLVED_VERSION"
+tag-prefix: "openpbr-bsdf-src-v"
+categories:
+  - type: "pre-include"
+    when:
+      # The root Cargo.toml holds settings and dependency versions the crates inherit.
+      paths: ["crates/openpbr-bsdf-src/**", "/Cargo.toml"]

@@ -1,0 +1,93 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "enabledManagers": [
+    "git-submodules",
+    "custom.regex"
+  ],
+  "git-submodules": {
+    "enabled": true
+  },
+  "timezone": "America/Los_Angeles",
+  "schedule": [
+    "* 0-8 * * *"
+  ],
+  "labels": [
+    "dependencies"
+  ],
+  "commitMessagePrefix": "deps:",
+  "customManagers": [
+    {
+      "customType": "regex",
+      "description": "The NVIDIA/libdeflate commit in libdeflate-gdeflate-sys's version, in its manifest and Cargo.lock, which moves with its submodule",
+      "managerFilePatterns": [
+        "/^crates/libdeflate-gdeflate-sys/Cargo\\.toml$/",
+        "/^Cargo\\.lock$/"
+      ],
+      "matchStrings": [
+        "name = \"libdeflate-gdeflate-sys\"\\nversion = \"[^+\"]*\\+(?<currentDigest>[0-9a-f]{40})\""
+      ],
+      "datasourceTemplate": "git-refs",
+      "depNameTemplate": "NVIDIA/libdeflate",
+      "packageNameTemplate": "https://github.com/NVIDIA/libdeflate",
+      "currentValueTemplate": "gdeflate"
+    },
+    {
+      "customType": "regex",
+      "description": "The adobe/openpbr-bsdf commit in openpbr-bsdf-src's version, in its manifest and Cargo.lock, which moves with its submodule",
+      "managerFilePatterns": [
+        "/^crates/openpbr-bsdf-src/Cargo\\.toml$/",
+        "/^Cargo\\.lock$/"
+      ],
+      "matchStrings": [
+        "name = \"openpbr-bsdf-src\"\\nversion = \"[^+\"]*\\+(?<currentDigest>[0-9a-f]{40})\""
+      ],
+      "datasourceTemplate": "git-refs",
+      "depNameTemplate": "adobe/openpbr-bsdf",
+      "packageNameTemplate": "https://github.com/adobe/openpbr-bsdf",
+      "currentValueTemplate": "main"
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Submodules that follow a branch move often, so take them weekly",
+      "matchPackageNames": [
+        "/^https://github\\.com/NVIDIA/libdeflate/",
+        "/^https://github\\.com/adobe/openpbr-bsdf/"
+      ],
+      "schedule": [
+        "* 0-8 * * 1"
+      ]
+    },
+    {
+      "description": "A submodule and the version metadata naming its commit land together",
+      "matchPackageNames": [
+        "/^https://github\\.com/NVIDIA/libdeflate/"
+      ],
+      "groupName": "NVIDIA/libdeflate",
+      "prBodyNotes": [
+        "If the \"committed files match their sources\" check fails, run `crates/libdeflate-gdeflate-sys/tools/gen-bindings.sh` and commit the result."
+      ]
+    },
+    {
+      "matchPackageNames": [
+        "/^https://github\\.com/adobe/openpbr-bsdf/"
+      ],
+      "groupName": "adobe/openpbr-bsdf"
+    },
+    {
+      "description": "Track the Vulkan SDK tags, which also announce new SDKs",
+      "matchDepNames": [
+        "crates/vulkan-memory-allocator-sys/vendor/Vulkan-Headers"
+      ],
+      "versioning": "regex:^vulkan-sdk-(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)\\.(?<build>\\d+)$"
+    },
+    {
+      "matchDepNames": [
+        "crates/vulkan-memory-allocator-sys/vendor/*"
+      ],
+      "prBodyNotes": [
+        "Run `crates/vulkan-memory-allocator-sys/tools/gen-bindings.sh`. A new VMA version also goes in the version's build metadata, the static_assert in `src/vma.cpp`, the description and README.md, and new commits in THIRD_PARTY_LICENSES.md."
+      ]
+    }
+  ]
+}

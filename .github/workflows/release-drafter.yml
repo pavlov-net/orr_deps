@@ -8,72 +8,120 @@ permissions:
   contents: write
   pull-requests: write
 
-# One run at a time, so a queued run sees the previous run's version-bump commit.
+# One run at a time, so a queued run sees the previous run's version-bump commits.
 concurrency:
   group: release-drafter
   cancel-in-progress: false
 
 jobs:
+  # The crates that changed since their last release tag (or have none yet).
+  changes:
+    name: Find unreleased crates
+    runs-on: blacksmith-2vcpu-ubuntu-2404
+    outputs:
+      crates: ${{ steps.changes.outputs.crates }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # History and tags without file contents: enough to compare trees.
+          fetch-depth: 0
+          filter: blob:none
+
+      - id: changes
+        run: |
+          crates=()
+          for dir in crates/*/; do
+            crate=$(basename "$dir")
+            tag=$(git describe --tags --abbrev=0 --match "$crate-v*" 2>/dev/null || true)
+            # The root Cargo.toml holds settings and dependency versions the crates inherit.
+            if [ -z "$tag" ] || ! git diff --quiet "$tag" HEAD -- "$dir" Cargo.toml; then
+              crates+=("$crate")
+            fi
+          done
+          echo "crates=$(jq -cn '$ARGS.positional' --args "${crates[@]}")" >> "$GITHUB_OUTPUT"
+
   release-drafter:
-    name: Release Drafter
+    name: Release Drafter (${{ matrix.crate }})
+    needs: changes
+    if: needs.changes.outputs.crates != '[]'
     runs-on: blacksmith-2vcpu-ubuntu-2404
     environment: release-drafter
+    strategy:
+      fail-fast: false
+      # One crate at a time, so each job checks out the previous job's version-bump commit.
+      max-parallel: 1
+      matrix:
+        crate: ${{ fromJSON(needs.changes.outputs.crates) }}
+    env:
+      CRATE: ${{ matrix.crate }}
     steps:
-      - uses: release-drafter/release-drafter@978bb0b30c5ee8cdd332ced253758157150d43f0 # v7
-        id: drafter
-
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
           ref: ${{ github.ref }}
+
+      # Release Drafter counts a crate with no published release yet from 0.0.0, so its first
+      # draft takes Cargo.toml's version instead.
+      - name: Find the first version
+        id: first
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREFIX: ${{ matrix.crate }}-v
+        run: |
+          released=$(gh api --paginate "repos/$GITHUB_REPOSITORY/releases" \
+            --jq '.[] | select(.draft | not) | .tag_name | select(startswith(env.PREFIX))')
+          if [ -z "$released" ]; then
+            echo "version=$(sed -n 's/^version = "\([^+"]*\).*"/\1/p' "crates/$CRATE/Cargo.toml")" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: release-drafter/release-drafter@978bb0b30c5ee8cdd332ced253758157150d43f0 # v7
+        id: drafter
+        with:
+          config-name: release-drafter/${{ matrix.crate }}.yml
+          version: ${{ steps.first.outputs.version }}
 
       - name: Install Rust toolchain
         uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # stable @ 2026-04
         with:
           toolchain: stable
 
-      - name: Install cargo-edit
-        uses: taiki-e/install-action@a4d3f3f761dcd95cce1b72cb61cb6d1963438177 # v2.87.30
-        env:
-          # There is no prebuilt cargo-edit; it is built from source with stable.
-          RUSTUP_TOOLCHAIN: stable
-        with:
-          tool: cargo-edit
-
       - name: Bump version
+        id: bump
         env:
           VERSION: ${{ steps.drafter.outputs.resolved_version }}
-        # `cargo set-version` needs network access (it runs `cargo metadata`).
-        # It runs only when the resolved version is higher than Cargo.toml's, so nothing else
-        # (such as a re-resolved Cargo.lock) is ever committed. release.yml still rejects a tag
-        # that doesn't match Cargo.toml.
+        # Runs only when the resolved version is higher than Cargo.toml's, and keeps the upstream
+        # version or commit after `+`. `cargo update --workspace` changes only the crate's own
+        # entry in Cargo.lock. release.yml still rejects a tag that doesn't match Cargo.toml.
         run: |
-          current=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version')
+          manifest="crates/$CRATE/Cargo.toml"
+          current=$(sed -n 's/^version = "\([^+"]*\).*"/\1/p' "$manifest")
           if [ "$(printf '%s\n%s\n' "$current" "$VERSION" | sort -V | tail -n1)" = "$current" ]; then
-            echo "Cargo.toml is at $current; resolved $VERSION is not higher, not bumping."
+            echo "$CRATE is at $current; resolved $VERSION is not higher, not bumping."
           else
-            cargo set-version "$VERSION"
+            sed -i "s/^version = \"[^+\"]*/version = \"$VERSION/" "$manifest"
+            cargo update --workspace --quiet
+            echo "version=$(sed -n 's/^version = "\(.*\)"/\1/p' "$manifest")" >> "$GITHUB_OUTPUT"
           fi
 
       - uses: actions/create-github-app-token@64ab729a6294000f5aa4a4bc0b73d1f32bc45510 # v3.3.0
+        if: steps.bump.outputs.version
         id: app-token
         with:
           client-id: ${{ vars.RELEASE_DRAFTER_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_DRAFTER_PRIVATE_KEY }}
           permission-contents: write
 
-      - name: Commit changes
+      - name: Commit the version
+        if: steps.bump.outputs.version
         env:
           PUSH_TOKEN: ${{ steps.app-token.outputs.token }}
-          VERSION: ${{ steps.drafter.outputs.resolved_version }}
+          VERSION: ${{ steps.bump.outputs.version }}
         run: |
-          paths=(Cargo.toml Cargo.lock)
-          if ! git diff --quiet -- "${paths[@]}"; then
-            git config --global user.name "pavlov-net-release-drafter[bot]"
-            git config --global user.email "349057244+pavlov-net-release-drafter[bot]@users.noreply.github.com"
-            git add -- "${paths[@]}"
-            git commit -m "Bump version to ${VERSION} [skip ci]"
-            # The app token bypasses the default-branch ruleset; hand it to git only for this push.
-            git -c credential.helper= -c credential.https://github.com.helper= \
-                -c credential.helper='!f() { echo username=x-access-token; echo "password=$PUSH_TOKEN"; }; f' push
-          fi
+          git config --global user.name "pavlov-net-release-drafter[bot]"
+          git config --global user.email "349057244+pavlov-net-release-drafter[bot]@users.noreply.github.com"
+          git add -- "crates/$CRATE/Cargo.toml" Cargo.lock
+          git commit -m "Bump $CRATE to $VERSION [skip ci]"
+          # The app token bypasses the default-branch ruleset; hand it to git only for this push.
+          git -c credential.helper= -c credential.https://github.com.helper= \
+              -c credential.helper='!f() { echo username=x-access-token; echo "password=$PUSH_TOKEN"; }; f' push

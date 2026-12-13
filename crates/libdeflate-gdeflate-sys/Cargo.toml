@@ -1,0 +1,58 @@
+[package]
+name = "libdeflate-gdeflate-sys"
+version = "0.1.0+8ba9502fb30d2bf728592d121f0d402e40c8cb05"
+edition.workspace = true
+rust-version.workspace = true
+description = "Raw Rust bindings to the GDeflate codec in NVIDIA's libdeflate fork, built from source."
+license = "MIT AND Apache-2.0"
+repository.workspace = true
+readme = "README.md"
+keywords = ["gdeflate", "directstorage", "compression", "libdeflate", "ffi"]
+categories = ["external-ffi-bindings", "compression"]
+links = "libdeflate_gdeflate"
+include = [
+    "/build.rs",
+    "/src/",
+    # The submodule's files that the build's sources include on any target, and its license.
+    "/vendor/libdeflate/COPYING",
+    "/vendor/libdeflate/libdeflate.h",
+    "/vendor/libdeflate/common/common_defs.h",
+    "/vendor/libdeflate/common/compiler_gcc.h",
+    "/vendor/libdeflate/common/compiler_msc.h",
+    "/vendor/libdeflate/lib/arm/cpu_features.c",
+    "/vendor/libdeflate/lib/arm/cpu_features.h",
+    "/vendor/libdeflate/lib/arm/matchfinder_impl.h",
+    "/vendor/libdeflate/lib/bt_matchfinder.h",
+    "/vendor/libdeflate/lib/cpu_features_common.h",
+    "/vendor/libdeflate/lib/decompress_template.h",
+    "/vendor/libdeflate/lib/deflate_compress.c",
+    "/vendor/libdeflate/lib/deflate_compress.h",
+    "/vendor/libdeflate/lib/deflate_constants.h",
+    "/vendor/libdeflate/lib/deflate_decompress.c",
+    "/vendor/libdeflate/lib/gdeflate_compress.c",
+    "/vendor/libdeflate/lib/gdeflate_decompress.c",
+    "/vendor/libdeflate/lib/gdeflate_decompress_template.h",
+    "/vendor/libdeflate/lib/hc_matchfinder.h",
+    "/vendor/libdeflate/lib/lib_common.h",
+    "/vendor/libdeflate/lib/matchfinder_common.h",
+    "/vendor/libdeflate/lib/unaligned.h",
+    "/vendor/libdeflate/lib/utils.c",
+    "/vendor/libdeflate/lib/x86/cpu_features.c",
+    "/vendor/libdeflate/lib/x86/cpu_features.h",
+    "/vendor/libdeflate/lib/x86/decompress_impl.h",
+    "/vendor/libdeflate/lib/x86/matchfinder_impl.h",
+    "/LICENSE-APACHE",
+    "/LICENSE-MIT",
+    "/README.md",
+    "/THIRD_PARTY_LICENSES.md",
+]
+
+[features]
+# The encoder, which adds libdeflate's compressor to the build.
+compress = []
+
+[package.metadata.docs.rs]
+all-features = true
+
+[build-dependencies]
+cc.workspace = true
