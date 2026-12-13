@@ -1,11 +1,25 @@
-# vulkan-memory-allocator-sys
+# orr_deps
 
-Raw Rust bindings to AMD's [Vulkan Memory Allocator](https://github.com/GPUOpen-LibrariesAndSDKs/VulkanMemoryAllocator) 3.5.0.
+Rust crates that build third-party native code from source, for [orr](https://github.com/pavlov-net/orr) and anyone else who needs them. Each upstream is a git submodule under its crate's `vendor/`, and the published crate packs the files it builds, unchanged, so a build needs only a C or C++ compiler.
 
-VMA and the Vulkan headers are included, so building needs only a C++17 compiler. The crate doesn't depend on ash or any other Vulkan bindings. There is no safe wrapper, and everything is named as in VMA's C API.
+Clone with `git clone --recursive`, or run `git submodule update --init` after cloning or pulling.
 
-Failed checks go to stderr and the [`log`](https://crates.io/crates/log) crate. Leak reports go to `log`, or to stderr if no logger takes them. The crate docs have the details.
+| Crate | Upstream |
+| --- | --- |
+| [vulkan-memory-allocator-sys](crates/vulkan-memory-allocator-sys) | AMD's Vulkan Memory Allocator |
+| [libdeflate-gdeflate-sys](crates/libdeflate-gdeflate-sys) | The GDeflate codec in NVIDIA's libdeflate fork |
+| [openpbr-bsdf-src](crates/openpbr-bsdf-src) | Adobe's OpenPBR BSDF reference |
+
+## Versions and releases
+
+Each crate has its own version, with the upstream version or commit after the `+`, such as `0.2.1+3.5.0`. Cargo ignores what comes after the `+` when it resolves versions, so a new upstream always comes with a new crate version.
+
+Each crate is released on its own, from a tag such as `libdeflate-gdeflate-sys-v0.1.0`. Release Drafter keeps a draft release per crate from the pull requests that change it, and publishing that release publishes the crate to crates.io.
+
+## Updating upstream
+
+Renovate moves the submodules: libdeflate and openpbr-bsdf follow their branches, VMA and the Vulkan headers follow release tags. The same pull request updates the upstream commit in the crate's version. After a submodule moves by hand, put the new commit (or for VMA, its version) after the `+` in the crate's version, and run the crate's `tools/gen-bindings.sh` if it has one. CI checks both.
 
 ## License
 
-MIT. See [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md) for VMA and the Vulkan headers.
+The crates' own code is MIT. Each crate's THIRD_PARTY_LICENSES.md covers what it vendors.

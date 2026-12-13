@@ -2,4 +2,4 @@
 locale = "en-us"
 
 [files]
-extend-exclude = ["Cargo.lock", "vendor/", "src/bindings.rs"]
+extend-exclude = ["Cargo.lock", "vendor/", "crates/*/src/bindings*.rs"]

@@ -27,29 +27,43 @@ jobs:
         os: [blacksmith-4vcpu-ubuntu-2404, blacksmith-6vcpu-macos-latest, blacksmith-4vcpu-windows-2025]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
       - uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # stable @ 2026-04
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - run: cargo test --locked
-      - run: cargo test --locked --release
+      - run: cargo test --locked --workspace --all-features
+      - run: cargo test --locked --workspace --all-features --release
+      # Builds each crate from its packaged files alone, as crates.io users get them, so a file
+      # missing from an `include` list fails on every platform.
+      - run: cargo package --locked --workspace --all-features
 
   msrv:
     name: msrv
     runs-on: blacksmith-4vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
       - uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # stable @ 2026-04
         with:
           toolchain: "1.85"
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - run: cargo check --locked
+      - run: cargo check --locked --workspace --all-features
 
   bindings:
     name: committed files match their sources
     runs-on: blacksmith-4vcpu-ubuntu-2404
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true
       - uses: dtolnay/rust-toolchain@29eef336d9b2848a0b548edc03f92a220660cdb8 # stable @ 2026-04
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
-      - run: bash tools/update-vendor.sh
-      - run: bash tools/gen-bindings.sh
+      - name: Regenerate the bindings
+        run: |
+          for script in crates/*/tools/gen-bindings.sh; do
+            bash "$script"
+          done
       - run: git add --all && git diff --cached --exit-code
+      - name: Check that the versions name the submodules' upstream
+        run: bash tools/check-upstream.sh
