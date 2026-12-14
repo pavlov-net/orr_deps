@@ -1,0 +1,33 @@
+[package]
+name = "opensubdiv-core-sys"
+version = "0.1.0+3.8.0"
+edition.workspace = true
+rust-version.workspace = true
+description = "The core of Pixar's OpenSubdiv 3.8.0 (its Sdc, Vtr and Far layers), built from source for C++ code in other crates to link."
+license = "MIT AND Pixar"
+repository.workspace = true
+readme = "README.md"
+keywords = ["opensubdiv", "subdivision", "catmull-clark", "ffi"]
+categories = ["external-ffi-bindings", "graphics", "rendering"]
+links = "opensubdiv"
+include = [
+    "/build.rs",
+    "/src/",
+    # The submodule's Sdc, Vtr and Far sources and headers, the version header, and its license
+    # and notice.
+    "/vendor/OpenSubdiv/LICENSE.txt",
+    "/vendor/OpenSubdiv/NOTICE.txt",
+    "/vendor/OpenSubdiv/opensubdiv/version.h",
+    "/vendor/OpenSubdiv/opensubdiv/sdc/*.cpp",
+    "/vendor/OpenSubdiv/opensubdiv/sdc/*.h",
+    "/vendor/OpenSubdiv/opensubdiv/vtr/*.cpp",
+    "/vendor/OpenSubdiv/opensubdiv/vtr/*.h",
+    "/vendor/OpenSubdiv/opensubdiv/far/*.cpp",
+    "/vendor/OpenSubdiv/opensubdiv/far/*.h",
+    "/LICENSE-MIT",
+    "/README.md",
+    "/THIRD_PARTY_LICENSES.md",
+]
+
+[build-dependencies]
+cc.workspace = true

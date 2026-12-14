@@ -1,0 +1,12 @@
+_extends:
+  from: /.github/release-drafter.yml
+  strategy:
+    categories: prepend
+name-template: "opensubdiv-core-sys v$RESOLVED_VERSION"
+tag-template: "opensubdiv-core-sys-v$RESOLVED_VERSION"
+tag-prefix: "opensubdiv-core-sys-v"
+categories:
+  - type: "pre-include"
+    when:
+      # The root Cargo.toml holds settings and dependency versions the crates inherit.
+      paths: ["crates/opensubdiv-core-sys/**", "/Cargo.toml"]
