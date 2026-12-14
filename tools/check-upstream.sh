@@ -35,6 +35,9 @@ expect libdeflate-gdeflate-sys "$(pinned crates/libdeflate-gdeflate-sys/vendor/l
 expect openpbr-bsdf-src "$(pinned crates/openpbr-bsdf-src/vendor/openpbr-bsdf)"
 at_tag VulkanMemoryAllocator
 at_tag Vulkan-Headers
+at_tag OpenSubdiv
 expect vulkan-memory-allocator-sys "$(git config -f .gitmodules submodule.VulkanMemoryAllocator.branch | sed 's/^v//')"
+# OpenSubdiv's tags spell 3.8.0 as v3_8_0.
+expect opensubdiv-core-sys "$(git config -f .gitmodules submodule.OpenSubdiv.branch | sed 's/^v//; s/_/./g')"
 
 exit "$fail"

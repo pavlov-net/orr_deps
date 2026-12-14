@@ -88,6 +88,16 @@
       "prBodyNotes": [
         "Run `crates/vulkan-memory-allocator-sys/tools/gen-bindings.sh`. A new VMA version also goes in the version's build metadata, the static_assert in `src/vma.cpp`, the description and README.md, and new commits in THIRD_PARTY_LICENSES.md."
       ]
+    },
+    {
+      "description": "OpenSubdiv tags its releases v<major>_<minor>_<patch>",
+      "matchDepNames": [
+        "crates/opensubdiv-core-sys/vendor/OpenSubdiv"
+      ],
+      "versioning": "regex:^v(?<major>\\d+)_(?<minor>\\d+)_(?<patch>\\d+)$",
+      "prBodyNotes": [
+        "Put the new release after the `+` in `crates/opensubdiv-core-sys/Cargo.toml`'s version and in its description (`v3_9_0` is `3.9.0`), then run `cargo update -p opensubdiv-core-sys`."
+      ]
     }
   ]
 }
