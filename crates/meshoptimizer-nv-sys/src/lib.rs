@@ -3,7 +3,7 @@
 //! of Massive Dynamic Foliage" sample.
 //!
 //! The fork's simplifier is built with every symbol it defines renamed from `meshopt_` to
-//! `meshopt_record_`, so it links beside an upstream meshoptimizer build. Types and option
+//! `meshopt_nv_`, so it links beside an upstream meshoptimizer build. Types and option
 //! constants keep their upstream names.
 
 #![no_std]
@@ -16,6 +16,6 @@
 )]
 
 /// The commit of nvpro-samples/vk_forest_ray_tracing that the simplifier is built from.
-pub const MESHOPTIMIZER_RECORD_COMMIT: &str = env!("MESHOPTIMIZER_RECORD_COMMIT");
+pub const MESHOPTIMIZER_NV_COMMIT: &str = env!("MESHOPTIMIZER_NV_COMMIT");
 
 include!("bindings.rs");

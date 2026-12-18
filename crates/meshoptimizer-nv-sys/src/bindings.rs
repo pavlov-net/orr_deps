@@ -18,7 +18,7 @@ pub struct meshopt_EdgeCollapseRecord {
     pub error: f32,
 }
 unsafe extern "C" {
-    pub fn meshopt_record_simplifyWithRecord(
+    pub fn meshopt_nv_simplifyWithRecord(
         destination: *mut ::core::ffi::c_uint,
         indices: *const ::core::ffi::c_uint,
         index_count: usize,

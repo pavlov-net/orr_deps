@@ -1,6 +1,6 @@
 //! Simplifies a grid all the way and checks the record moves its vertices onto ones that stay.
 
-use meshoptimizer_record_sys::*;
+use meshoptimizer_nv_sys::*;
 
 #[test]
 fn a_grid_records_its_collapses() {
@@ -34,7 +34,7 @@ fn a_grid_records_its_collapses() {
     ];
     let mut count = 0;
     let left = unsafe {
-        meshopt_record_simplifyWithRecord(
+        meshopt_nv_simplifyWithRecord(
             out.as_mut_ptr(),
             indices.as_ptr(),
             indices.len(),

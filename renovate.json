@@ -48,13 +48,13 @@
     },
     {
       "customType": "regex",
-      "description": "The nvpro-samples/vk_forest_ray_tracing commit in meshoptimizer-record-sys's version, in its manifest and Cargo.lock, which moves with its submodule",
+      "description": "The nvpro-samples/vk_forest_ray_tracing commit in meshoptimizer-nv-sys's version, in its manifest and Cargo.lock, which moves with its submodule",
       "managerFilePatterns": [
-        "/^crates/meshoptimizer-record-sys/Cargo\\.toml$/",
+        "/^crates/meshoptimizer-nv-sys/Cargo\\.toml$/",
         "/^Cargo\\.lock$/"
       ],
       "matchStrings": [
-        "name = \"meshoptimizer-record-sys\"\\nversion = \"[^+\"]*\\+(?<currentDigest>[0-9a-f]{40})\""
+        "name = \"meshoptimizer-nv-sys\"\\nversion = \"[^+\"]*\\+(?<currentDigest>[0-9a-f]{40})\""
       ],
       "datasourceTemplate": "git-refs",
       "depNameTemplate": "nvpro-samples/vk_forest_ray_tracing",
@@ -97,7 +97,7 @@
       ],
       "groupName": "nvpro-samples/vk_forest_ray_tracing",
       "prBodyNotes": [
-        "If the \"committed files match their sources\" check fails, run `crates/meshoptimizer-record-sys/tools/gen-bindings.sh` and commit the result."
+        "If the \"committed files match their sources\" check fails, run `crates/meshoptimizer-nv-sys/tools/gen-bindings.sh` and commit the result."
       ]
     },
     {

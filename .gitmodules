@@ -18,7 +18,7 @@
 	path = crates/opensubdiv-core-sys/vendor/OpenSubdiv
 	url = https://github.com/PixarAnimationStudios/OpenSubdiv
 	branch = v3_8_0
-[submodule "crates/meshoptimizer-record-sys/vendor/vk_forest_ray_tracing"]
-	path = crates/meshoptimizer-record-sys/vendor/vk_forest_ray_tracing
+[submodule "crates/meshoptimizer-nv-sys/vendor/vk_forest_ray_tracing"]
+	path = crates/meshoptimizer-nv-sys/vendor/vk_forest_ray_tracing
 	url = https://github.com/nvpro-samples/vk_forest_ray_tracing
 	branch = main

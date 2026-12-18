@@ -1,6 +1,6 @@
 //! Compiles the simplifier of NVIDIA's meshoptimizer fork from
 //! `vendor/vk_forest_ray_tracing/external/meshoptimizer`, its symbols renamed by `src/rename.h`.
-//! Sets `MESHOPTIMIZER_RECORD_COMMIT`.
+//! Sets `MESHOPTIMIZER_NV_COMMIT`.
 
 fn main() {
     println!("cargo::rerun-if-changed=build.rs");
@@ -13,7 +13,7 @@ fn main() {
     let (_, commit) = version
         .split_once('+')
         .expect("the version ends in +<vk_forest_ray_tracing commit>");
-    println!("cargo::rustc-env=MESHOPTIMIZER_RECORD_COMMIT={commit}");
+    println!("cargo::rustc-env=MESHOPTIMIZER_NV_COMMIT={commit}");
 
     cc::Build::new()
         .cpp(true)
@@ -21,5 +21,5 @@ fn main() {
         .include("vendor/vk_forest_ray_tracing/external/meshoptimizer/src")
         .file("src/record.cpp")
         .warnings(false)
-        .compile("meshoptimizer_record");
+        .compile("meshoptimizer_nv");
 }

@@ -10,7 +10,7 @@ Clone with `git clone --recursive`, or run `git submodule update --init` after c
 | [libdeflate-gdeflate-sys](crates/libdeflate-gdeflate-sys) | The GDeflate codec in NVIDIA's libdeflate fork |
 | [openpbr-bsdf-src](crates/openpbr-bsdf-src) | Adobe's OpenPBR BSDF reference |
 | [opensubdiv-core-sys](crates/opensubdiv-core-sys) | The core of Pixar's OpenSubdiv (Sdc, Vtr and Far) |
-| [meshoptimizer-record-sys](crates/meshoptimizer-record-sys) | The edge collapse record of NVIDIA's meshoptimizer fork |
+| [meshoptimizer-nv-sys](crates/meshoptimizer-nv-sys) | The edge collapse record of NVIDIA's meshoptimizer fork |
 
 ## Versions and releases
 
