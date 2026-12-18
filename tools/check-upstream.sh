@@ -33,6 +33,7 @@ at_tag() { # submodule name: its pinned commit must be the commit of the tag in 
 
 expect libdeflate-gdeflate-sys "$(pinned crates/libdeflate-gdeflate-sys/vendor/libdeflate)"
 expect openpbr-bsdf-src "$(pinned crates/openpbr-bsdf-src/vendor/openpbr-bsdf)"
+expect meshoptimizer-nv-sys "$(pinned crates/meshoptimizer-nv-sys/vendor/vk_forest_ray_tracing)"
 at_tag VulkanMemoryAllocator
 at_tag Vulkan-Headers
 at_tag OpenSubdiv

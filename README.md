@@ -10,6 +10,7 @@ Clone with `git clone --recursive`, or run `git submodule update --init` after c
 | [libdeflate-gdeflate-sys](crates/libdeflate-gdeflate-sys) | The GDeflate codec in NVIDIA's libdeflate fork |
 | [openpbr-bsdf-src](crates/openpbr-bsdf-src) | Adobe's OpenPBR BSDF reference |
 | [opensubdiv-core-sys](crates/opensubdiv-core-sys) | The core of Pixar's OpenSubdiv (Sdc, Vtr and Far) |
+| [meshoptimizer-nv-sys](crates/meshoptimizer-nv-sys) | The edge collapse record of NVIDIA's meshoptimizer fork |
 
 ## Versions and releases
 
@@ -19,7 +20,7 @@ Each crate is released on its own, from a tag such as `libdeflate-gdeflate-sys-v
 
 ## Updating upstream
 
-Renovate moves the submodules: libdeflate and openpbr-bsdf follow their branches, VMA, OpenSubdiv and the Vulkan headers follow release tags. For the branch followers, the same pull request updates the upstream commit in the crate's version. For the others, and after a submodule moves by hand, put the new commit or release version after the `+` in the crate's version and run `cargo update -p <crate>`, and run the crate's `tools/gen-bindings.sh` if it has one. CI checks both.
+Renovate moves the submodules: libdeflate, openpbr-bsdf and NVIDIA's forest sample follow their branches, VMA, OpenSubdiv and the Vulkan headers follow release tags. For the branch followers, the same pull request updates the upstream commit in the crate's version. For the others, and after a submodule moves by hand, put the new commit or release version after the `+` in the crate's version and run `cargo update -p <crate>`, and run the crate's `tools/gen-bindings.sh` if it has one. CI checks both.
 
 ## License
 
