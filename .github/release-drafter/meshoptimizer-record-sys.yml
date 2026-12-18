@@ -1,0 +1,12 @@
+_extends:
+  from: /.github/release-drafter.yml
+  strategy:
+    categories: prepend
+name-template: "meshoptimizer-record-sys v$RESOLVED_VERSION"
+tag-template: "meshoptimizer-record-sys-v$RESOLVED_VERSION"
+tag-prefix: "meshoptimizer-record-sys-v"
+categories:
+  - type: "pre-include"
+    when:
+      # The root Cargo.toml holds settings and dependency versions the crates inherit.
+      paths: ["crates/meshoptimizer-record-sys/**", "/Cargo.toml"]

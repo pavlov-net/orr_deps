@@ -1,0 +1,28 @@
+[package]
+name = "meshoptimizer-record-sys"
+version = "0.1.0+2c1831f8f028f0319bb611658e59bcf6bd31ee90"
+edition.workspace = true
+rust-version.workspace = true
+description = "Raw Rust bindings to the edge collapse record of NVIDIA's meshoptimizer fork, built from source."
+license = "MIT AND Apache-2.0"
+repository.workspace = true
+readme = "README.md"
+keywords = ["meshoptimizer", "simplification", "foliage", "lod", "ffi"]
+categories = ["external-ffi-bindings", "graphics"]
+links = "meshoptimizer_record"
+include = [
+    "/build.rs",
+    "/src/",
+    # The submodule's files that the build compiles, and their licenses.
+    "/vendor/vk_forest_ray_tracing/LICENSE",
+    "/vendor/vk_forest_ray_tracing/external/meshoptimizer/LICENSE.md",
+    "/vendor/vk_forest_ray_tracing/external/meshoptimizer/src/meshoptimizer.h",
+    "/vendor/vk_forest_ray_tracing/external/meshoptimizer/src/simplifier.cpp",
+    "/LICENSE-APACHE",
+    "/LICENSE-MIT",
+    "/README.md",
+    "/THIRD_PARTY_LICENSES.md",
+]
+
+[build-dependencies]
+cc.workspace = true
