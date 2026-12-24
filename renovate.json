@@ -18,13 +18,12 @@
   "customManagers": [
     {
       "customType": "regex",
-      "description": "The NVIDIA/libdeflate commit in libdeflate-gdeflate-sys's version, in its manifest and Cargo.lock, which moves with its submodule",
+      "description": "The NVIDIA/libdeflate commit libdeflate-gdeflate-sys names, which moves with its submodule",
       "managerFilePatterns": [
-        "/^crates/libdeflate-gdeflate-sys/Cargo\\.toml$/",
-        "/^Cargo\\.lock$/"
+        "/^crates/libdeflate-gdeflate-sys/src/lib\\.rs$/"
       ],
       "matchStrings": [
-        "name = \"libdeflate-gdeflate-sys\"\\nversion = \"[^+\"]*\\+(?<currentDigest>[0-9a-f]{40})\""
+        "GDEFLATE_COMMIT: &str = \"(?<currentDigest>[0-9a-f]{40})\""
       ],
       "datasourceTemplate": "git-refs",
       "depNameTemplate": "NVIDIA/libdeflate",
@@ -33,13 +32,12 @@
     },
     {
       "customType": "regex",
-      "description": "The adobe/openpbr-bsdf commit in openpbr-bsdf-src's version, in its manifest and Cargo.lock, which moves with its submodule",
+      "description": "The adobe/openpbr-bsdf commit openpbr-bsdf-src names, which moves with its submodule",
       "managerFilePatterns": [
-        "/^crates/openpbr-bsdf-src/Cargo\\.toml$/",
-        "/^Cargo\\.lock$/"
+        "/^crates/openpbr-bsdf-src/src/lib\\.rs$/"
       ],
       "matchStrings": [
-        "name = \"openpbr-bsdf-src\"\\nversion = \"[^+\"]*\\+(?<currentDigest>[0-9a-f]{40})\""
+        "OPENPBR_BSDF_COMMIT: &str = \"(?<currentDigest>[0-9a-f]{40})\""
       ],
       "datasourceTemplate": "git-refs",
       "depNameTemplate": "adobe/openpbr-bsdf",
@@ -48,13 +46,12 @@
     },
     {
       "customType": "regex",
-      "description": "The nvpro-samples/vk_forest_ray_tracing commit in meshoptimizer-nv-sys's version, in its manifest and Cargo.lock, which moves with its submodule",
+      "description": "The nvpro-samples/vk_forest_ray_tracing commit meshoptimizer-nv-sys names, which moves with its submodule",
       "managerFilePatterns": [
-        "/^crates/meshoptimizer-nv-sys/Cargo\\.toml$/",
-        "/^Cargo\\.lock$/"
+        "/^crates/meshoptimizer-nv-sys/src/lib\\.rs$/"
       ],
       "matchStrings": [
-        "name = \"meshoptimizer-nv-sys\"\\nversion = \"[^+\"]*\\+(?<currentDigest>[0-9a-f]{40})\""
+        "MESHOPTIMIZER_NV_COMMIT: &str = \"(?<currentDigest>[0-9a-f]{40})\""
       ],
       "datasourceTemplate": "git-refs",
       "depNameTemplate": "nvpro-samples/vk_forest_ray_tracing",
@@ -75,7 +72,7 @@
       ]
     },
     {
-      "description": "A submodule and the version metadata naming its commit land together",
+      "description": "A submodule and the constant naming its commit land together",
       "matchPackageNames": [
         "/^https://github\\.com/NVIDIA/libdeflate/"
       ],
@@ -91,7 +88,7 @@
       "groupName": "adobe/openpbr-bsdf"
     },
     {
-      "description": "A submodule and the version metadata naming its commit land together",
+      "description": "A submodule and the constant naming its commit land together",
       "matchPackageNames": [
         "/^https://github\\.com/nvpro-samples/vk_forest_ray_tracing/"
       ],

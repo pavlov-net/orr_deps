@@ -3,7 +3,7 @@
 ## NVIDIA's libdeflate fork
 
 `vendor/libdeflate/` holds files from <https://github.com/NVIDIA/libdeflate>, branch `gdeflate`, at
-the commit in the crate version's build metadata, unchanged. `src/bindings.rs` and `src/bindings_compress.rs` are
+the commit `GDEFLATE_COMMIT` names, unchanged. `src/bindings.rs` and `src/bindings_compress.rs` are
 generated from them.
 
 Eric Biggers' libdeflate is under the MIT license in `vendor/libdeflate/COPYING`. NVIDIA's files

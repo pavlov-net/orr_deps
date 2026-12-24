@@ -1,6 +1,6 @@
 [package]
 name = "meshoptimizer-nv-sys"
-version = "0.1.0+2c1831f8f028f0319bb611658e59bcf6bd31ee90"
+version = "0.1.1"
 edition.workspace = true
 rust-version.workspace = true
 description = "Raw Rust bindings to the edge collapse record of NVIDIA's meshoptimizer fork, built from source."

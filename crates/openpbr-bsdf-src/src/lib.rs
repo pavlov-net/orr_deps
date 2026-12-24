@@ -9,3 +9,6 @@
 
 /// The directory that holds openpbr-bsdf's files, unchanged.
 pub const SOURCE_DIR: &str = concat!(env!("CARGO_MANIFEST_DIR"), "/vendor/openpbr-bsdf");
+
+/// The commit of adobe/openpbr-bsdf they are from.
+pub const OPENPBR_BSDF_COMMIT: &str = "c91aad1d1ce1693e803f039d7c92c2965c4eb013";

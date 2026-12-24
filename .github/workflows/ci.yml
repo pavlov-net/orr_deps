@@ -65,5 +65,5 @@ jobs:
             bash "$script"
           done
       - run: git add --all && git diff --cached --exit-code
-      - name: Check that the versions name the submodules' upstream
+      - name: Check that the crates name the submodules' upstream
         run: bash tools/check-upstream.sh

@@ -20,7 +20,7 @@ checksum = "1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48"
 
 [[package]]
 name = "libdeflate-gdeflate-sys"
-version = "0.1.0+8ba9502fb30d2bf728592d121f0d402e40c8cb05"
+version = "0.1.1"
 dependencies = [
  "cc",
 ]
@@ -33,14 +33,14 @@ checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "meshoptimizer-nv-sys"
-version = "0.1.0+2c1831f8f028f0319bb611658e59bcf6bd31ee90"
+version = "0.1.1"
 dependencies = [
  "cc",
 ]
 
 [[package]]
 name = "openpbr-bsdf-src"
-version = "0.1.0+c91aad1d1ce1693e803f039d7c92c2965c4eb013"
+version = "0.1.1"
 
 [[package]]
 name = "opensubdiv-core-sys"

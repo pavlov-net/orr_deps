@@ -1,6 +1,6 @@
 [package]
 name = "libdeflate-gdeflate-sys"
-version = "0.1.0+8ba9502fb30d2bf728592d121f0d402e40c8cb05"
+version = "0.1.1"
 edition.workspace = true
 rust-version.workspace = true
 description = "Raw Rust bindings to the GDeflate codec in NVIDIA's libdeflate fork, built from source."

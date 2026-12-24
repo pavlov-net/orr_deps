@@ -1,16 +1,9 @@
 //! Compiles the GDeflate codec of NVIDIA's libdeflate fork from `vendor/libdeflate`: the decoder
-//! always, and the encoder with the `compress` feature. Sets `GDEFLATE_COMMIT`.
+//! always, and the encoder with the `compress` feature.
 
 fn main() {
     println!("cargo::rerun-if-changed=build.rs");
     println!("cargo::rerun-if-changed=vendor");
-
-    // The version's build metadata is the submodule's commit, which CI checks.
-    let version = std::env::var("CARGO_PKG_VERSION").unwrap();
-    let (_, commit) = version
-        .split_once('+')
-        .expect("the version ends in +<libdeflate commit>");
-    println!("cargo::rustc-env=GDEFLATE_COMMIT={commit}");
 
     // Each CPU feature file compiles to nothing on other architectures.
     let mut files = vec![

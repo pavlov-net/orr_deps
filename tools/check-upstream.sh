@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Checks that each crate's version names the upstream its submodule is pinned to, and that the
-# submodules pinned to a release tag are at that tag's commit.
+# Checks that each crate names the upstream its submodule is pinned to, a release in its version and
+# a commit in a constant, and that the submodules pinned to a release tag are at that tag's commit.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
@@ -18,6 +18,14 @@ expect() { # crate, the build metadata its submodule calls for
     fail=1
   fi
 }
+commit() { # crate, the constant naming the commit, submodule path
+  local named
+  named=$(sed -n "s/^pub const $2: &str = \"\(.*\)\";/\1/p" "crates/$1/src/lib.rs")
+  if [ "$named" != "$(pinned "$3")" ]; then
+    echo "crates/$1/src/lib.rs: $2 is $named, but the submodule is at $(pinned "$3")"
+    fail=1
+  fi
+}
 at_tag() { # submodule name: its pinned commit must be the commit of the tag in .gitmodules
   local path url tag commit
   path=$(git config -f .gitmodules "submodule.$1.path")
@@ -31,9 +39,9 @@ at_tag() { # submodule name: its pinned commit must be the commit of the tag in 
   fi
 }
 
-expect libdeflate-gdeflate-sys "$(pinned crates/libdeflate-gdeflate-sys/vendor/libdeflate)"
-expect openpbr-bsdf-src "$(pinned crates/openpbr-bsdf-src/vendor/openpbr-bsdf)"
-expect meshoptimizer-nv-sys "$(pinned crates/meshoptimizer-nv-sys/vendor/vk_forest_ray_tracing)"
+commit libdeflate-gdeflate-sys GDEFLATE_COMMIT crates/libdeflate-gdeflate-sys/vendor/libdeflate
+commit openpbr-bsdf-src OPENPBR_BSDF_COMMIT crates/openpbr-bsdf-src/vendor/openpbr-bsdf
+commit meshoptimizer-nv-sys MESHOPTIMIZER_NV_COMMIT crates/meshoptimizer-nv-sys/vendor/vk_forest_ray_tracing
 at_tag VulkanMemoryAllocator
 at_tag Vulkan-Headers
 at_tag OpenSubdiv

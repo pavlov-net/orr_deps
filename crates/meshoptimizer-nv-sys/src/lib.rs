@@ -16,6 +16,6 @@
 )]
 
 /// The commit of nvpro-samples/vk_forest_ray_tracing that the simplifier is built from.
-pub const MESHOPTIMIZER_NV_COMMIT: &str = env!("MESHOPTIMIZER_NV_COMMIT");
+pub const MESHOPTIMIZER_NV_COMMIT: &str = "2c1831f8f028f0319bb611658e59bcf6bd31ee90";
 
 include!("bindings.rs");

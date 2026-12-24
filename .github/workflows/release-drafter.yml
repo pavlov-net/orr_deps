@@ -91,8 +91,8 @@ jobs:
         env:
           VERSION: ${{ steps.drafter.outputs.resolved_version }}
         # Runs only when the resolved version is higher than Cargo.toml's, and keeps the upstream
-        # version or commit after `+`. `cargo update --workspace` changes only the crate's own
-        # entry in Cargo.lock. release.yml still rejects a tag that doesn't match Cargo.toml.
+        # version after `+`. `cargo update --workspace` changes only the crate's own entry in
+        # Cargo.lock. release.yml still rejects a tag that doesn't match Cargo.toml.
         run: |
           manifest="crates/$CRATE/Cargo.toml"
           current=$(sed -n 's/^version = "\([^+"]*\).*"/\1/p' "$manifest")
