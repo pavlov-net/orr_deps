@@ -22,7 +22,7 @@
 compile_error!("libdeflate-gdeflate-sys supports only 64-bit targets");
 
 /// The commit of NVIDIA/libdeflate that the codec is built from.
-pub const GDEFLATE_COMMIT: &str = env!("GDEFLATE_COMMIT");
+pub const GDEFLATE_COMMIT: &str = "8ba9502fb30d2bf728592d121f0d402e40c8cb05";
 
 include!("bindings.rs");
 

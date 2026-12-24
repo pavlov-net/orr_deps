@@ -3,7 +3,7 @@
 ## NVIDIA's meshoptimizer fork
 
 `vendor/vk_forest_ray_tracing/` holds <https://github.com/nvpro-samples/vk_forest_ray_tracing>,
-branch `main`, at the commit in the crate version's build metadata, unchanged. The crate builds
+branch `main`, at the commit `MESHOPTIMIZER_NV_COMMIT` names, unchanged. The crate builds
 `external/meshoptimizer/src/simplifier.cpp` with its header, and `src/bindings.rs` is generated
 from that header.
 
