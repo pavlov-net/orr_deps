@@ -13,7 +13,7 @@
 [submodule "Vulkan-Headers"]
 	path = crates/vulkan-memory-allocator-sys/vendor/Vulkan-Headers
 	url = https://github.com/KhronosGroup/Vulkan-Headers
-	branch = vulkan-sdk-1.4.363.0
+	branch = vulkan-sdk-1.4.370.0
 [submodule "OpenSubdiv"]
 	path = crates/opensubdiv-core-sys/vendor/OpenSubdiv
 	url = https://github.com/PixarAnimationStudios/OpenSubdiv
